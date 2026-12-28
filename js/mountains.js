@@ -67,11 +67,12 @@
     var s0 = tall ? Math.max(W / PW, 0.66 * H / PH) : Math.max(W / PW, H / PH);
     sec.classList.toggle("is-tall", tall);
     var keys = tall
-      ? [{ fx: STAR.x, fy: STAR.y, z: 3.1, ax: 0.5, ay: 0.74 }, { fx: 1215, fy: 650, z: 1.95, ax: 0.5, ay: 0.74 }, { fx: 900, fy: 770, z: 1, ax: 0.5, ay: 0.74 }]
+      ? [{ fx: STAR.x, fy: STAR.y, z: 3.1, ax: 0.5, ay: 0.74 }, { fx: 1215, fy: 650, z: 1.95, ax: 0.5, ay: 0.74 }, { fx: 960, fy: 770, z: 1, ax: 0.5, ay: 0.78 }]
       // wide: the one bubble beside the right-hand ridge, then the ridge it
-      // came from, then the valley with the far peak, all kept to the right
-      // of the words
-      : [{ fx: STAR.x, fy: STAR.y, z: 3.3, ax: 0.68, ay: 0.45 }, { fx: 1240, fy: 640, z: 2.2, ax: 0.7, ay: 0.58 }, { fx: 700, fy: 745, z: 1.3, ax: 0.37, ay: 0.88 }];
+      // came from, then that ridge whole with the far mountain beside it.
+      // One mountain on the right, the words on the left: never the first
+      // screen's valley again (his note, 12/28)
+      : [{ fx: STAR.x, fy: STAR.y, z: 3.3, ax: 0.68, ay: 0.45 }, { fx: 1240, fy: 640, z: 2.2, ax: 0.7, ay: 0.58 }, { fx: 1364, fy: 556, z: 1.5, ax: 1, ay: 0.53 }];
     frames = keys.map(function (k) {
       var s = s0 * k.z;
       return { s: s, x: clamp(k.ax * W - k.fx * s, W - PW * s, 0), y: sitY(k.ay * H - k.fy * s, s) };
