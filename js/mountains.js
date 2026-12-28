@@ -12,7 +12,7 @@
   "use strict";
   var Glass = window.HQGlass;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var PW = 1657, PH = 949;
+  var PW = 1364, PH = 1036;
 
   // ── first screen ──
   (function () {
@@ -33,10 +33,15 @@
   var sec = document.querySelector(".scales");
   // with less motion asked for, or in a window too short to hold the words
   // (a phone on its side), it stays a picture and a list
-  if (!sec || still.matches || window.innerHeight < 500) return;
+  if (!sec) return;
   var lens = sec.querySelector(".lens");
   var view = sec.querySelector(".view");
   var canvas = sec.querySelector(".glass");
+  if (still.matches || window.innerHeight < 500) {
+    // the picture all the same gets its bubble mountains, drawn in place
+    if (Glass) Glass({ canvas: canvas, plate: view, host: lens, fixed: true, camera: Glass.coverCamera(view, canvas), density: 0.6 });
+    return;
+  }
   var title = sec.querySelector(".steps-head");
   var list = sec.querySelector(".scale-list");
   var steps = Array.prototype.slice.call(sec.querySelectorAll(".step"));
@@ -44,7 +49,7 @@
   sec.classList.add("is-pinned");
 
   // The one bubble the sequence opens on (picture pixels).
-  var STAR = { x: 1250, y: 122, r: 44 };
+  var STAR = { x: 1085, y: 560, r: 30 };
 
   var W = 0, H = 0, tall = false, frames = [], cam = { x: 0, y: 0, s: 1 };
   var p = 0, target = 0, stamp = -1, lastT = 0, active = -1, keepRects = [];
@@ -52,7 +57,7 @@
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
 
-  // Three framings: one bubble, the peak, the whole range. Each says which
+  // Three framings: one bubble, the ridge, the whole valley. Each says which
   // point of the picture sits where on screen, and how close.
   function fit() {
     W = lens.clientWidth; H = lens.clientHeight;
@@ -62,10 +67,11 @@
     var s0 = tall ? Math.max(W / PW, 0.66 * H / PH) : Math.max(W / PW, H / PH);
     sec.classList.toggle("is-tall", tall);
     var keys = tall
-      ? [{ fx: STAR.x, fy: STAR.y, z: 2.75, ax: 0.5, ay: 0.77 }, { fx: 1300, fy: 290, z: 1.75, ax: 0.5, ay: 0.72 }, { fx: 1265, fy: 474, z: 1, ax: 0.5, ay: 0.5 }]
-      // the last view is the range itself, from the left, sitting low enough to leave
-      // the words their sky: not the first screen again
-      : [{ fx: STAR.x, fy: STAR.y, z: 3.3, ax: 0.68, ay: 0.45 }, { fx: 1300, fy: 360, z: 1.72, ax: 0.68, ay: 0.6 }, { fx: 0, fy: PH * 0.6, z: 1.15, ax: 0, ay: 0.79 }];
+      ? [{ fx: STAR.x, fy: STAR.y, z: 3.1, ax: 0.5, ay: 0.74 }, { fx: 1215, fy: 650, z: 1.95, ax: 0.5, ay: 0.74 }, { fx: 900, fy: 770, z: 1, ax: 0.5, ay: 0.74 }]
+      // wide: the one bubble beside the right-hand ridge, then the ridge it
+      // came from, then the valley with the far peak, all kept to the right
+      // of the words
+      : [{ fx: STAR.x, fy: STAR.y, z: 3.3, ax: 0.68, ay: 0.45 }, { fx: 1240, fy: 640, z: 2.2, ax: 0.7, ay: 0.58 }, { fx: 700, fy: 745, z: 1.3, ax: 0.37, ay: 0.88 }];
     frames = keys.map(function (k) {
       var s = s0 * k.z;
       return { s: s, x: clamp(k.ax * W - k.fx * s, W - PW * s, 0), y: sitY(k.ay * H - k.fy * s, s) };
@@ -197,6 +203,7 @@
     glass = Glass({
       canvas: canvas, plate: view, host: lens,
       camera: current,
+      bead: function () { return frames[2].s; },   // beads sized for the widest view, and the same beads all the way in
       keep: function () { return keepRects; },
       // close in, only the one bubble is in focus; the rest go soft like the picture behind them
       soften: function (c) { return clamp((c.s / frames[2].s - 1.3) / 1.4, 0, 1) * 0.8; },
