@@ -1,0 +1,1044 @@
+/* HuiQuan Health · select 1, bubble mountains
+   Every size is in "comp pixels": one unit (--u) is one pixel of the
+   1018 × 674 desktop screenshot, or of the 306 × 674 phone screenshot. */
+
+:root {
+  --ink: #06102a;
+  --navy: #071330;
+  --sky: #c2e1f8;
+  --on-navy: #c9cdd8;
+  --on-navy-strong: #e3e6ee;
+  --u: clamp(0.82px, min(100vw / 1018, 100svh / 674), 2.2px);
+  --edge: calc(39 * var(--u)); /* the first screen's left margin */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { background: var(--navy); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Figtree", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--navy); color: #fff; }
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: calc(2 * var(--u)) solid currentColor;
+  outline-offset: calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+}
+
+/* ── the picture and what sits on it ───────────────────────────── */
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+  min-height: calc(420 * var(--u));
+}
+
+.plate,
+.stage .glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.plate {
+  object-fit: cover;
+  object-position: 78% 0%; /* wide windows trim the bottom, so the painted bubbles stay clear of the menu */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.glass {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass.is-live { opacity: 1; }
+
+.top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(19 * var(--u)) calc(35 * var(--u)) 0 calc(39 * var(--u));
+}
+
+.wordmark {
+  font-size: calc(34.6 * var(--u));
+  font-weight: 760;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(calc(2 * var(--u)));
+}
+
+.nav {
+  display: flex;
+  gap: calc(42 * var(--u));
+  padding-top: calc(9 * var(--u));
+  font-size: calc(20.2 * var(--u));
+  font-weight: 590;
+  line-height: 1;
+}
+
+.nav a,
+.sheet a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.18em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 0.22em;
+  transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav a:hover,
+.sheet a:hover { background-size: 100% 1.5px; }
+
+.out {
+  width: 0.72em;
+  height: 0.72em;
+  flex: none;
+  transform: translateY(-0.02em);
+}
+
+.menu { display: none; }
+.sheet { display: none; }
+
+/* centred on the open sky, a little left of the window's middle, so the
+   words balance the peak and stay out of its spray */
+.lede {
+  position: relative;
+  z-index: 1;
+  padding: calc(46 * var(--u)) calc(39 * var(--u) + 9vw) calc(28 * var(--u)) calc(39 * var(--u));
+  text-align: center;
+}
+
+.lede h1 {
+  margin: 0;
+  font-size: calc(66 * var(--u));
+  font-weight: 300;
+  line-height: 0.957;
+  letter-spacing: -0.006em;
+}
+
+.lede p {
+  margin: calc(15 * var(--u)) 0 0;
+  font-size: calc(21 * var(--u));
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.002em;
+}
+
+/* the line break in the sub-line is for wide screens only */
+.wide { display: inline; }
+
+/* ── the navy bar ──────────────────────────────────────────────── */
+
+.base {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(72 * var(--u));
+  padding: 0 calc(43 * var(--u)) 0 calc(37 * var(--u));
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.place {
+  margin: 0;
+  padding-bottom: calc(10 * var(--u));
+  font-size: calc(17.2 * var(--u));
+  font-style: normal;
+}
+
+.people {
+  display: flex;
+  gap: calc(86 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(15.2 * var(--u));
+  line-height: 1.45;
+}
+
+.people b {
+  display: block;
+  font-weight: 700;
+  color: var(--on-navy-strong);
+}
+
+/* ── phone ─────────────────────────────────────────────────────── */
+
+/* an upright tablet: the window is narrow but tall, so type follows a
+   narrower comp and stays a proper size */
+@media (min-width: 641px) and (max-aspect-ratio: 1/1) {
+  :root { --u: clamp(0.82px, 100vw / 780, 1.5px); }
+}
+
+/* a short, wide window (a phone on its side): words to the left, clear of the peak */
+@media (min-width: 641px) and (max-height: 500px) {
+  .lede { text-align: left; }
+}
+
+@media (max-width: 640px) {
+  :root { --u: clamp(1px, 100vw / 306, 1.9px); }
+
+  .stage { min-height: calc(460 * var(--u)); }
+
+  /* the picture sits on the bottom of the stage with sky above it, and
+     shrinks on short screens so the peak stays clear of the words
+     (the peak is 30.5% of the way down the picture) */
+  .plate {
+    top: auto;
+    bottom: 0;
+    height: min(calc(480 * var(--u)), calc((100% - 238 * var(--u)) / 0.695));
+    object-position: 90% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  }
+
+  .top {
+    align-items: center;
+    padding: calc(21 * var(--u)) calc(16 * var(--u)) 0 calc(20 * var(--u));
+  }
+
+  .wordmark { font-size: calc(22.8 * var(--u)); transform: translateY(calc(1.2 * var(--u))); }
+
+  .nav { display: none; }
+
+  .menu {
+    display: grid;
+    place-items: center;
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+    margin: calc(-11 * var(--u)) calc(-11 * var(--u)) calc(-11 * var(--u)) 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .menu svg { width: calc(22 * var(--u)); height: calc(16 * var(--u)); }
+  .menu line {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms;
+  }
+  .menu[aria-expanded="true"] line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu[aria-expanded="true"] line:nth-child(2) { opacity: 0; }
+  .menu[aria-expanded="true"] line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .sheet {
+    position: absolute;
+    z-index: 2;
+    top: calc(64 * var(--u));
+    right: calc(12 * var(--u));
+    display: grid;
+    gap: calc(14 * var(--u));
+    padding: calc(18 * var(--u)) calc(22 * var(--u));
+    background: var(--navy);
+    color: var(--on-navy-strong);
+    font-size: calc(17 * var(--u));
+    font-weight: 500;
+    border-radius: calc(3 * var(--u));
+    box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgb(7 19 48 / 0.28);
+    transform-origin: 100% 0;
+    transition: opacity 200ms, transform 260ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+  }
+  .sheet[hidden] {
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(-6 * var(--u)));
+    transition: opacity 160ms, transform 160ms, visibility 0s 160ms;
+  }
+
+  .lede { padding: calc(30 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u)); }
+  .say { text-wrap: balance; }
+
+  .lede h1 {
+    font-size: calc(30.5 * var(--u));
+    line-height: 0.98;
+  }
+
+  .lede p {
+    margin: calc(12 * var(--u)) auto 0;
+    max-width: 17.5em;
+    font-size: calc(15.6 * var(--u));
+    line-height: 1.26;
+  }
+
+  .wide { display: none; }
+
+  .base {
+    display: block;
+    min-height: 0;
+    padding: calc(14 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u)) calc(26 * var(--u));
+  }
+
+  .place {
+    padding-bottom: 0;
+    font-size: calc(12.4 * var(--u));
+    font-weight: 600;
+    color: var(--on-navy-strong);
+  }
+
+  .people {
+    justify-content: space-between;
+    gap: calc(12 * var(--u));
+    margin-top: calc(15 * var(--u));
+    font-size: calc(12.2 * var(--u));
+    line-height: 1.5;
+  }
+}
+
+
+
+/* ══ below the first screen ═══════════════════════════════════════
+   The kit, taken from the first screen: Figtree light for anything large,
+   ink on a breath of the picture's sky, the picture itself for the scale
+   sequence and the strip before the close, the navy bar for the close.
+   Sizes stay in comp pixels so everything keeps the first screen's
+   proportions; on large monitors they stop growing and the column
+   centres, and small text has a floor in real pixels so it stays readable. */
+
+html { scroll-behavior: smooth; }
+
+.below,
+.foot {
+  --pale: #f4f9fd;
+  --rule: rgb(6 16 42 / 0.15);
+  --soft: rgb(6 16 42 / 0.8);
+  --gutter: var(--edge);
+  --t-body: max(15px, calc(17 * var(--u)));
+  --t-small: max(13px, calc(14.5 * var(--u)));
+}
+
+@media (min-width: 641px) {
+  .below,
+  .foot {
+    --u: clamp(0.82px, min(100vw / 1018, 100svh / 674), 1.5px);
+    --gutter: max(var(--edge), calc((100vw - 1180 * var(--u)) / 2));
+  }
+}
+@media (min-width: 641px) and (max-aspect-ratio: 1/1) {
+  .below,
+  .foot { --u: clamp(0.82px, 100vw / 780, 1.5px); }
+}
+
+.below { background: var(--pale); }
+
+/* a clean slate that any class below can override */
+:where(.below) :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
+:where(.below) :where(ul, ol) { list-style: none; }
+
+.below h2,
+.creed {
+  font-size: calc(50 * var(--u));
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.sec { padding: calc(112 * var(--u)) var(--gutter) calc(120 * var(--u)); }
+
+.head,
+.approach,
+.origin-words {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: calc(64 * var(--u));
+}
+
+.head { align-items: end; }
+.head h2 { max-width: 12.5em; }
+
+.intro {
+  padding-bottom: 0.3em;
+  font-size: max(16px, calc(19.5 * var(--u)));
+  line-height: 1.45;
+  max-width: 25em;
+}
+
+/* ── how we work: one long sentence, and what we are not ── */
+
+.approach {
+  align-items: end;
+  padding: calc(128 * var(--u)) var(--gutter) calc(124 * var(--u));
+}
+
+.say {
+  max-width: 15.5em;
+  font-size: calc(41 * var(--u));
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.011em;
+  text-wrap: pretty;
+}
+
+.say-more {
+  max-width: 25em;
+  padding-bottom: 0.35em;
+  font-size: max(16px, calc(19.5 * var(--u)));
+  line-height: 1.45;
+}
+
+.boundary {
+  margin-top: calc(22 * var(--u));
+  padding-top: calc(20 * var(--u));
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-body);
+  line-height: 1.52;
+  color: var(--soft);
+}
+
+/* ── the scale sequence ──
+   Without the script (or with less motion asked for) this is the picture
+   and a plain list under it. The script adds .is-pinned: the picture then
+   holds the screen while scrolling pulls the camera back from one bubble
+   to the whole range, and the words change with it. */
+
+.scales { position: relative; background: var(--sky); }
+
+.lens { position: relative; overflow: hidden; }
+
+.view {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lens .glass { display: none; }
+
+.steps {
+  padding: calc(64 * var(--u)) var(--gutter) calc(84 * var(--u));
+  background: var(--pale);
+}
+
+.steps-title {
+  font-size: calc(50 * var(--u));
+}
+
+.step { margin-top: calc(52 * var(--u)); max-width: 32em; }
+
+.scale {
+  font-size: calc(58 * var(--u));
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.014em;
+}
+
+.step h3 {
+  margin-top: calc(14 * var(--u));
+  font-size: max(17px, calc(21 * var(--u)));
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.006em;
+}
+
+.step .text {
+  margin-top: calc(9 * var(--u));
+  max-width: 27em;
+  font-size: var(--t-body);
+  line-height: 1.52;
+}
+
+.creed-sub {
+  margin-top: calc(22 * var(--u));
+  max-width: 25em;
+  font-size: max(16px, calc(19.5 * var(--u)));
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* the three titles that stay on screen in the pinned sequence */
+.scale-list { display: none; }
+
+/* the plain version on a wide window: the three scales side by side */
+@media (min-width: 641px) {
+  .scales:not(.is-pinned) .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(48 * var(--u));
+  }
+  .scales:not(.is-pinned) .steps-head,
+  .scales:not(.is-pinned) .creed-step { grid-column: 1 / -1; }
+  .scales:not(.is-pinned) .creed-step { max-width: none; margin-top: calc(84 * var(--u)); }
+  .scales:not(.is-pinned) .creed { max-width: 16em; }
+}
+
+/* pinned */
+
+.scales.is-pinned { height: 560vh; }
+
+.is-pinned .lens {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+}
+
+.is-pinned .view {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1657px;
+  height: 949px;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* upright screens: the top of the picture fades into the same sky */
+/* the sky above it is the picture's own top edge, colour for colour; the
+   script keeps it lined up with the picture as the camera moves */
+.is-pinned .lens {
+  background: #a6ceea linear-gradient(to right, #c8e2f3, #c0def2 12.5%, #b9daf1 25%, #b3d6ee 37.5%, #aad0ec 50%, #a6ceea 62.5%, #a0cbe8 75%, #9cc9e7 87.5%, #95c5e4) no-repeat;
+}
+.is-pinned .view {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 11%);
+  mask-image: linear-gradient(to bottom, transparent, #000 11%);
+}
+
+.is-pinned .lens .glass {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* the picture melts into the page above and below it */
+.is-pinned .lens::before,
+.is-pinned .lens::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+/* the script sets --in and --out: the top melts only while the sequence
+   is arriving, the bottom only while it is leaving */
+.is-pinned .lens::before { top: 0; height: 24%; opacity: var(--in, 1); background: linear-gradient(to bottom, var(--pale), rgb(244 249 253 / 0.78) 22%, rgb(244 249 253 / 0.5) 44%, rgb(244 249 253 / 0.24) 66%, rgb(244 249 253 / 0.07) 86%, rgb(244 249 253 / 0)); }
+.is-pinned .lens::after { bottom: 0; height: 22%; opacity: var(--out, 0); background: linear-gradient(to top, var(--pale), rgb(244 249 253 / 0.78) 22%, rgb(244 249 253 / 0.5) 44%, rgb(244 249 253 / 0.24) 66%, rgb(244 249 253 / 0.07) 86%, rgb(244 249 253 / 0)); }
+
+.is-pinned .steps {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: none;
+}
+
+.is-pinned .steps-head {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(96 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(22 * var(--u));
+}
+
+.is-pinned .steps-title {
+  white-space: nowrap;
+  font-size: max(16px, calc(19.5 * var(--u)));
+  font-weight: 600;
+  letter-spacing: -0.004em;
+  line-height: 1.2;
+}
+
+/* The three scales stay on screen the whole way; the one in view is in
+   full ink, and its service is told under them. Each is a button that
+   scrolls to its part. */
+.is-pinned .scale-list {
+  display: block;
+  position: absolute;
+  left: var(--gutter);
+  top: calc(136 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale-tab {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(62 * var(--u));
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  opacity: 0.52;   /* the two not in view: dimmed, still 3:1 on the sky */
+  cursor: pointer;
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scale-tab:hover { opacity: 0.78; }
+.scale-tab[aria-current="true"] { opacity: 1; }
+
+/* a ring before each, small to large */
+.scale-tab i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(25 * var(--u));
+  margin-right: calc(18 * var(--u));
+}
+.scale-tab i::before {
+  content: "";
+  display: block;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: background-color 420ms;
+}
+.scale-list li:nth-child(1) i::before { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
+.scale-list li:nth-child(2) i::before { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.scale-list li:nth-child(3) i::before { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.scale-tab[aria-current="true"] i::before { background: currentColor; }
+
+.is-pinned .step {
+  position: absolute;
+  left: calc(var(--gutter) + 43 * var(--u));
+  top: calc(366 * var(--u));
+  width: min(30em, 40vw);
+  max-width: none;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 200ms, visibility 0s 200ms;
+}
+/* the one leaving goes first; the one arriving follows it in */
+.is-pinned .step.is-on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 460ms 170ms;
+}
+
+.is-pinned .step .scale { display: none; }
+.is-pinned .step h3 { margin-top: 0; }
+
+.is-pinned .steps-head,
+.is-pinned .scale-list { transition: opacity 300ms, visibility 0s; }
+.is-pinned .at-creed .steps-head,
+.is-pinned .at-creed .scale-list { opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 0s 200ms; }
+
+.is-pinned .creed-step { left: var(--gutter); top: calc(100 * var(--u)); width: min(36em, 46vw); }
+.is-pinned .creed { max-width: 9.6em; font-size: calc(56 * var(--u)); line-height: 1.03; }
+.is-pinned .creed-sub { max-width: 23em; }
+
+/* ── the people ── */
+
+.team { padding-bottom: calc(96 * var(--u)); }
+
+.doctors,
+.staff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(64 * var(--u));
+}
+
+.doctors { margin-top: calc(76 * var(--u)); }
+
+.doctors li,
+.staff li {
+  display: grid;
+  grid-template-columns: calc(124 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(30 * var(--u));
+  align-items: start;
+}
+
+/* portraits take the picture's cold blue instead of four different studios */
+.frame {
+  display: block;
+  width: calc(124 * var(--u));
+  height: calc(155 * var(--u));
+  overflow: hidden;
+  border-radius: calc(3 * var(--u));
+  background: #a3b6ca;
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.06);
+}
+
+.who h3 {
+  margin-top: calc(2 * var(--u));
+  font-size: calc(25 * var(--u));
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  margin-top: calc(4 * var(--u));
+  font-size: max(14px, calc(16 * var(--u)));
+  font-weight: 500;
+  color: rgb(6 16 42 / 0.68);
+}
+
+/* where each doctor trained and worked: the place, then what they did there */
+.record {
+  margin: calc(20 * var(--u)) 0 0;
+  border-bottom: 1px solid var(--rule);
+}
+.record div {
+  padding: calc(11 * var(--u)) 0 calc(13 * var(--u));
+  border-top: 1px solid var(--rule);
+}
+.record dt {
+  font-size: max(15px, calc(17 * var(--u)));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.004em;
+}
+.record dd {
+  margin: calc(2 * var(--u)) 0 0;
+  font-size: max(14px, calc(15.5 * var(--u)));
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.bio {
+  margin-top: calc(10 * var(--u));
+  max-width: 31em;
+  font-size: max(14px, calc(15.5 * var(--u)));
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.staff { margin-top: calc(72 * var(--u)); }
+
+.staff .frame {
+  width: calc(76 * var(--u));
+  height: calc(95 * var(--u));
+}
+.staff li { grid-template-columns: calc(76 * var(--u)) minmax(0, 1fr); column-gap: calc(24 * var(--u)); }
+.staff .who h3 { margin-top: 0; font-size: calc(20 * var(--u)); }
+
+/* ── where it started, and the mountains seen from the other side ── */
+
+.origin { padding: calc(40 * var(--u)) 0 calc(104 * var(--u)); }
+
+.origin-words {
+  align-items: end;
+  padding: calc(56 * var(--u)) var(--gutter) 0;
+  border-top: 1px solid var(--rule);
+  margin: 0 var(--gutter);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.origin-words p {
+  max-width: 27em;
+  padding-bottom: 0.3em;
+  font-size: var(--t-body);
+  line-height: 1.52;
+  color: var(--soft);
+}
+
+/* ── contact, on the navy of the first screen's bar ── */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: calc(64 * var(--u));
+  align-items: start;
+  padding: calc(104 * var(--u)) var(--gutter) calc(92 * var(--u));
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.contact h2 { grid-column: 1; max-width: 11.5em; color: #eef1f7; text-wrap: balance; }
+
+.write { grid-column: 1; margin-top: calc(44 * var(--u)); }
+
+.reveal,
+.copy {
+  font: inherit;
+  cursor: pointer;
+  border-radius: calc(3 * var(--u));
+  transition: background-color 200ms, color 200ms, border-color 200ms;
+}
+
+.reveal {
+  padding: calc(15 * var(--u)) calc(24 * var(--u)) calc(16 * var(--u));
+  border: 0;
+  background: #e3e6ee;
+  color: var(--navy);
+  font-size: max(16px, calc(18.5 * var(--u)));
+  font-weight: 650;
+  letter-spacing: -0.004em;
+}
+.reveal:hover { background: #fff; }
+
+.shown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(14 * var(--u)) calc(20 * var(--u));
+  min-height: calc(53 * var(--u));
+}
+
+.mail {
+  font-size: calc(30 * var(--u));
+  font-weight: 300;
+  letter-spacing: -0.008em;
+  color: #fff;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.1em;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  padding: calc(7 * var(--u)) calc(13 * var(--u));
+  border: 1px solid rgb(201 205 216 / 0.45);
+  background: none;
+  color: var(--on-navy-strong);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+.copy:hover { border-color: #fff; color: #fff; }
+
+.reveal-note {
+  margin-top: calc(14 * var(--u));
+  max-width: 26em;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: rgb(201 205 216 / 0.78);
+}
+
+.company {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: calc(150 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(28 * var(--u));
+  align-items: start;
+  padding-top: calc(8 * var(--u));
+}
+
+.cert img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: calc(2 * var(--u));
+  filter: brightness(0.95);
+}
+
+.facts { margin: calc(-9 * var(--u)) 0 0; }
+.facts div {
+  padding: calc(9 * var(--u)) 0 calc(10 * var(--u));
+  border-bottom: 1px solid rgb(201 205 216 / 0.2);
+}
+.facts dt {
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: rgb(201 205 216 / 0.78);
+}
+.facts dd {
+  margin: calc(1 * var(--u)) 0 0;
+  font-size: max(15px, calc(17 * var(--u)));
+  line-height: 1.4;
+  color: var(--on-navy-strong);
+}
+
+.company .more {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-top: calc(16 * var(--u));
+  padding-bottom: 0.12em;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--on-navy-strong);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: color 200ms;
+}
+.company .more:hover { color: #fff; }
+
+.go {
+  width: 1.1em;
+  height: 0.62em;
+  flex: none;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.more:hover .go { transform: translateX(0.22em); }
+
+/* ── the last lines ── */
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: calc(64 * var(--u));
+  align-items: start;
+  padding: 0 var(--gutter) calc(48 * var(--u));
+  background: var(--navy);
+  color: rgb(201 205 216 / 0.78);
+}
+
+.foot::before {
+  content: "";
+  grid-column: 1 / -1;
+  margin-bottom: calc(36 * var(--u));
+  border-top: 1px solid rgb(201 205 216 / 0.2);
+}
+
+.mark {
+  margin: 0;
+  font-size: calc(26 * var(--u));
+  font-weight: 760;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  color: var(--on-navy-strong);
+}
+
+.small {
+  font-size: max(12.5px, calc(13.5 * var(--u)));
+  line-height: 1.5;
+}
+.small p { margin: 0 0 calc(8 * var(--u)); max-width: 40em; }
+.small p:last-child { margin-bottom: 0; }
+
+/* ── phone, below the first screen ── */
+
+@media (max-width: 640px) {
+  .below,
+  .foot { --gutter: calc(22 * var(--u)); --t-body: calc(14.8 * var(--u)); --t-small: calc(12.6 * var(--u)); }
+
+  .below h2 { font-size: calc(31 * var(--u)); line-height: 1.06; }
+
+  .sec { padding: calc(64 * var(--u)) var(--gutter) calc(70 * var(--u)); }
+
+  .head,
+  .approach,
+  .origin-words { display: block; }
+  .intro { margin-top: calc(18 * var(--u)); padding-bottom: 0; font-size: calc(15.6 * var(--u)); }
+
+  .approach { padding: calc(70 * var(--u)) var(--gutter) calc(72 * var(--u)); }
+  .say { font-size: calc(26.5 * var(--u)); line-height: 1.14; }
+  .say-more { margin-top: calc(26 * var(--u)); padding-bottom: 0; font-size: calc(15.6 * var(--u)); }
+  .boundary { margin-top: calc(18 * var(--u)); padding-top: calc(16 * var(--u)); }
+
+  .steps { padding: calc(44 * var(--u)) var(--gutter) calc(56 * var(--u)); }
+  .steps-title { font-size: calc(31 * var(--u)); }
+  .step { margin-top: calc(38 * var(--u)); }
+  .scale { font-size: calc(40 * var(--u)); }
+  .step h3 { font-size: calc(16.6 * var(--u)); }
+  .creed-sub { font-size: calc(15.6 * var(--u)); }
+
+  .is-pinned .steps-head { top: calc(74 * var(--u)); }
+  .is-pinned .steps-title { font-size: calc(15 * var(--u)); }
+  /* the three titles in one row */
+  .is-pinned .scale-list { top: calc(102 * var(--u)); right: var(--gutter); display: flex; justify-content: space-between; align-items: baseline; }
+  .scale-tab { font-size: calc(21.5 * var(--u)); line-height: 1.3; }
+  .scale-tab i { display: none; }
+  .is-pinned .step { left: var(--gutter); top: calc(152 * var(--u)); width: auto; right: var(--gutter); }
+  .is-pinned .step .text { margin-top: calc(6 * var(--u)); font-size: calc(14.4 * var(--u)); line-height: 1.46; }
+  .is-pinned .creed-step { top: calc(70 * var(--u)); width: auto; }
+  .is-pinned .creed-sub { max-width: 12.2em; }
+  .is-pinned .creed { font-size: calc(34 * var(--u)); line-height: 1.05; }
+
+  .team { padding-bottom: calc(60 * var(--u)); }
+  .doctors,
+  .staff { grid-template-columns: 1fr; row-gap: calc(48 * var(--u)); }
+  .doctors { margin-top: calc(42 * var(--u)); }
+
+  .doctors li,
+  .staff li {
+    grid-template-columns: calc(70 * var(--u)) minmax(0, 1fr);
+    column-gap: calc(16 * var(--u));
+    align-items: center;
+  }
+  .who { display: contents; }
+  .frame { grid-row: 1 / 3; width: calc(70 * var(--u)); height: calc(88 * var(--u)); }
+  .who h3 { align-self: end; margin-top: 0; font-size: calc(17.5 * var(--u)); }
+  .role { align-self: start; font-size: calc(13.4 * var(--u)); }
+  .record,
+  .bio { grid-column: 1 / -1; }
+  .record { margin-top: calc(18 * var(--u)); }
+  .record dt { font-size: calc(14.8 * var(--u)); }
+  .record dd { font-size: calc(13.8 * var(--u)); }
+  .bio { margin-top: calc(12 * var(--u)); font-size: calc(13.8 * var(--u)); }
+
+  .staff { margin-top: calc(52 * var(--u)); row-gap: calc(34 * var(--u)); }
+  .staff li { grid-template-columns: calc(52 * var(--u)) minmax(0, 1fr); }
+  .staff .frame { width: calc(52 * var(--u)); height: calc(65 * var(--u)); }
+  .staff .who h3 { font-size: calc(16.5 * var(--u)); }
+
+  .origin { padding: calc(10 * var(--u)) 0 calc(64 * var(--u)); }
+  .origin-words { padding-top: calc(40 * var(--u)); }
+  .origin-words p { margin-top: calc(16 * var(--u)); padding-bottom: 0; }
+
+  .contact { display: block; padding: calc(60 * var(--u)) var(--gutter) calc(56 * var(--u)); }
+  .write { margin-top: calc(32 * var(--u)); }
+  .reveal { font-size: calc(15.6 * var(--u)); padding: calc(14 * var(--u)) calc(20 * var(--u)); }
+  .mail { font-size: calc(19 * var(--u)); }
+  .copy { padding: calc(9 * var(--u)) calc(14 * var(--u)); }
+  .company {
+    grid-template-columns: calc(78 * var(--u)) minmax(0, 1fr);
+    column-gap: calc(16 * var(--u));
+    margin-top: calc(48 * var(--u));
+    padding-top: 0;
+  }
+  .facts dd { font-size: calc(14.8 * var(--u)); }
+  /* a finger-sized target without moving the underline */
+  .company .more::after { content: ""; position: absolute; inset: -11px 0; }
+
+  .foot { display: block; }
+  .foot::before { display: block; margin-bottom: calc(28 * var(--u)); }
+  .mark { font-size: calc(20 * var(--u)); }
+  .small { margin-top: calc(18 * var(--u)); font-size: calc(12 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glass,
+  .nav a,
+  .sheet,
+  .sheet a,
+  .go,
+  .reveal,
+  .copy,
+  .scale-tab,
+  .scale-tab i::before,
+  .company .more,
+  .menu line { transition: none; }
+}
