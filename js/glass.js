@@ -831,7 +831,7 @@
     var maskImg = new Image(), waits = 2;
     function one() { if (--waits === 0) go(); }
     maskImg.onload = maskImg.onerror = one;
-    maskImg.src = o.mask || "img/valley-mask.png";
+    maskImg.src = o.mask || document.documentElement.getAttribute("data-mask") || "img/valley-mask.png";
     if (plate.complete && plate.naturalWidth) one();
     else plate.addEventListener("load", one, { once: true });
 

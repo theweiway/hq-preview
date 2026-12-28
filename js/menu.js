@@ -30,7 +30,7 @@
 
   // The picture switch (pool page): add ?sharp to the address to see the crisper plate.
   var plate = document.querySelector(".plate");
-  if (plate && /pool\.webp$/.test(plate.getAttribute("src")) && /[?&]sharp\b/.test(location.search)) {
-    plate.src = plate.getAttribute("src").replace(/\.webp$/, "-sharp.webp");
+  if (plate && /pool\.webp(\?|$)/.test(plate.getAttribute("src")) && /[?&]sharp\b/.test(location.search)) {
+    plate.src = plate.getAttribute("src").replace(/\.webp(?=\?|$)/, "-sharp.webp");
   }
 })();
